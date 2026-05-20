@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html>
+<head>
+  
+  <title>Elakkiya Janarthanam | Frontend Developer Portfolio</title>
+  <style>
+    :root {
+  --primary: #14b8a6;
+  --bg-dark: #0f172a;
+  --bg-card: #1e293b;
+  --text-bright: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-bright);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.small-container { max-width: 600px; }
+
+
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  z-index: 100;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: var(--text-bright);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-links a:hover { color: var(--primary); }
+
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 80px;
+}
+
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+}
+
+.highlight { color: var(--primary); }
+
+.hero p {
+  font-size: 1.25rem;
+  color: var(--text-muted);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+
+.section { padding: 6rem 0; }
+.alt-bg { background-color: #0b0f19; }
+
+.section-title {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 50px;
+  height: 4px;
+  background: var(--primary);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+
+.skills-grid, .project-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 24px;
+}
+
+.skill-card, .project-card {
+  background: var(--bg-card);
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-card:hover, .project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.25);
+  border-color: rgba(20, 184, 166, 0.3);
+}
+
+.project-card h3 { margin-bottom: 0.5rem; }
+.project-card p { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+.tag {
+  background: rgba(20, 184, 166, 0.1);
+  color: var(--primary);
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 4px;
+  margin-right: 6px;
+  font-weight: 600;
+}
+
+
+.btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.primary-btn { background: var(--primary); color: #0f172a; border: 2px solid var(--primary); }
+.primary-btn:hover { background: #0d9488; border-color: #0d9488; }
+.secondary-btn { background: transparent; color: var(--text-bright); border: 2px solid var(--text-muted); margin-left: 12px; }
+.secondary-btn:hover { border-color: var(--text-bright); }
+.block-btn { width: 100%; border: none; }
+
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.contact-form input, .contact-form textarea {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 14px;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.contact-form input:focus, .contact-form textarea:focus {
+  border-color: var(--primary);
+}
+
+.footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.4rem; }
+  .nav-links { display: none; } 
+}
+  </style>
+</head>
+<body>
+
+  
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo">EJ.dev</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Hi, I'm <span class="highlight">Elakkiya Janarthanam</span></h1>
+      <p>Aspiring Frontend Developer passionate about building clean, responsive user interfaces.</p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn primary-btn">View My Work</a>
+        <a href="#contact" class="btn secondary-btn">Let's Connect</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title">About Me</h2>
+      <p class="about-text">
+        I am a driven frontend developer focusing on creating intuitive, user-friendly web experiences. Having mastered HTML and CSS, and expanding my knowledge deep into JavaScript and web architecture, I thrive on turning code into functional, beautiful designs.
+      </p>
+    </div>
+  </section>
+
+  
+  <section id="skills" class="section alt-bg">
+    <div class="container">
+      <h2 class="section-title">Technical Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-card"><h3>HTML5</h3><p>Semantic Structure & SEO</p></div>
+        <div class="skill-card"><h3>CSS3</h3><p>Grid, Flexbox, & Responsive UI</p></div>
+        <div class="skill-card"><h3>JavaScript</h3><p>DOM, Classes & ES6 logic</p></div>
+        <div class="skill-card"><h3>Git & GitHub</h3><p>Version Control & CI/CD</p></div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="projects" class="section">
+    <div class="container">
+      <h2 class="section-title">Featured Projects</h2>
+      <div class="project-grid">
+        
+        <div class="project-card">
+          <div class="project-info">
+            <h3>Interactive Snapshot Gallery</h3>
+            <p>A responsive image gallery with category metrics filtering and an immersive interactive lightbox navigation engine.</p>
+            <span class="tag">HTML</span> <span class="tag">CSS</span> <span class="tag">JavaScript</span>
+          </div>
+        </div>
+       
+        <div class="project-card">
+          <div class="project-info">
+            <h3>Object-Oriented Calculator</h3>
+            <p>A production-ready safe calculator built without global evals, offering edge-case protection and keyboard hardware mapping input.</p>
+            <span class="tag">HTML</span> <span class="tag">CSS</span> <span class="tag">JavaScript ES6</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="contact" class="section alt-bg">
+    <div class="container small-container">
+      <h2 class="section-title">Get In Touch</h2>
+      <form class="contact-form" action="https://formspree.io/f/placeholder" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn primary-btn block-btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  
+  <footer class="footer">
+    <p>&copy; 2026 Elakkiya Janarthanam. Crafted with care using HTML, CSS, & JS.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
